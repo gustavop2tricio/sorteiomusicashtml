@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorteador e Busca da Playlist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Playlist <span>Roulette</span></h1>
+    <p class="sub"><span id="total"></span> músicas no arquivo. Sorteie uma ou descubra se um artista ou uma música está na lista.</p>
+
+    <div class="tabs">
+      <button class="tab ativa" id="tab-sorteio">🎲 Sorteador</button>
+      <button class="tab" id="tab-busca">🔎 Pesquisa</button>
+    </div>
+
+    <section class="card" id="painel-sorteio">
+      <div class="disco" id="disco"></div>
+      <div class="resultado" id="resultado">
+        <div class="info">Pronto para girar</div>
+        <div class="titulo">Clique em sortear</div>
+      </div>
+      <button class="btn" id="btn-sortear">Sortear música</button>
+
+      <div class="opcoes">
+        <label><input type="checkbox" id="nao-repetir"> Não repetir até todas saírem</label>
+        <span id="restantes"></span>
+        <button id="btn-reiniciar" hidden>reiniciar</button>
+      </div>
+
+      <h2>Histórico</h2>
+      <ol class="historico" id="historico">
+        <li class="vazio">Nenhum sorteio ainda.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="painel-busca" hidden>
+      <input class="campo" id="campo-busca" type="search" placeholder="Digite um artista ou música…" autocomplete="off">
+      <div class="aviso neutro" id="aviso">Comece a digitar para pesquisar.</div>
+      <div class="lista" id="lista" hidden></div>
+    </section>
+
+    <p class="rodape" id="rodape"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

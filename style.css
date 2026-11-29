@@ -1,0 +1,174 @@
+:root {
+  --fundo: #120f0d;
+  --card: #1d1814;
+  --texto: #f3ebdd;
+  --suave: #9a8f80;
+  --destaque: #ff5a3c;
+  --amarelo: #ffb627;
+  --borda: #332b24;
+  --ok: #4fd187;
+  --erro: #ff7058;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 18px 60px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+h1 span { color: var(--destaque); }
+
+.sub { color: var(--suave); margin: 8px 0 22px; }
+
+/* abas */
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tab {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--texto);
+  font: 700 1rem inherit;
+  cursor: pointer;
+}
+.tab.ativa { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+/* sorteador */
+.disco {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #161210 0 3px, #231c18 3px 6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+.disco::after {
+  content: "";
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: var(--amarelo);
+  box-shadow: 0 0 0 6px var(--destaque);
+}
+.disco.girando { animation: girar .5s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.resultado {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+}
+.resultado .info { color: var(--suave); font-size: .9rem; }
+.resultado .titulo { font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 800; line-height: 1.1; word-break: break-word; }
+.resultado .artista { font-size: 1.2rem; font-weight: 700; color: var(--destaque); }
+.resultado.rolando .titulo, .resultado.rolando .artista { opacity: .55; }
+
+.btn {
+  display: block;
+  margin: 18px auto 0;
+  padding: 14px 34px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--destaque);
+  color: #fff;
+  font: 700 1.1rem inherit;
+  cursor: pointer;
+}
+.btn:disabled { opacity: .6; cursor: wait; }
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--suave);
+  font-size: .92rem;
+}
+.opcoes button {
+  background: none;
+  border: 0;
+  color: var(--destaque);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+h2 {
+  margin: 26px 0 8px;
+  font-size: 1rem;
+  color: var(--suave);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.historico {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+.historico li { padding: 8px 12px; border-bottom: 1px solid var(--borda); font-size: .95rem; }
+.historico li:last-child { border: 0; }
+.historico .vazio { color: var(--suave); }
+
+/* pesquisa */
+.campo {
+  width: 100%;
+  padding: 15px 16px;
+  font: 500 1.1rem inherit;
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  background: var(--fundo);
+  color: var(--texto);
+}
+.campo:focus { outline: none; border-color: var(--destaque); }
+
+.aviso { margin: 16px 0 8px; padding: 12px 14px; border-radius: 12px; font-weight: 700; }
+.aviso.ok { background: rgba(79, 209, 135, .15); color: var(--ok); }
+.aviso.nao { background: rgba(255, 112, 88, .15); color: var(--erro); }
+.aviso.neutro { color: var(--suave); font-weight: 400; padding-left: 0; }
+
+.lista { max-height: 420px; overflow: auto; border: 1px solid var(--borda); border-radius: 12px; }
+.linha { display: flex; gap: 12px; padding: 9px 12px; border-bottom: 1px solid var(--borda); font-size: .95rem; }
+.linha:last-child { border: 0; }
+.linha b { min-width: 3.2em; text-align: right; font-weight: 500; color: var(--suave); }
+.linha.mais { color: var(--suave); }
+
+mark { background: var(--amarelo); color: #1c1714; border-radius: 3px; padding: 0 2px; }
+
+.rodape { text-align: center; color: var(--suave); margin-top: 22px; font-size: .88rem; }
+
+[hidden] { display: none !important; }
